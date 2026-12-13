@@ -38,6 +38,13 @@ def validate(text):
         code = ord(ch)
         if code < 0x20 or code == 0x7F:
             raise ValueError("entry line contains a control character")
+    # The brief asks for one dated call, not a floating opinion: the
+    # line must name the day it prices and carry a dollar figure, so a
+    # future edit that drops either fails here instead of at the gate.
+    if "next Friday" not in text:
+        raise ValueError("entry line must name next Friday")
+    if "$" not in text:
+        raise ValueError("entry line must carry a dollar price")
     return text
 
 
